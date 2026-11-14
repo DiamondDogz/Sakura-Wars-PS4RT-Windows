@@ -268,6 +268,9 @@ uintptr_t runtime_resolve(const char *name, int is_data) {
     if (pad) return pad;
     uintptr_t rtc = runtime_rtc_resolve(name);
     if (rtc) return rtc;
+    /* Last: PSVR, camera, PSN, online and system dialogs answer "not available". */
+    uintptr_t unavailable = runtime_unavailable_resolve(name);
+    if (unavailable) return unavailable;
     uintptr_t save = runtime_savedata_resolve(name);
     if (save) return save;
     uintptr_t file = runtime_file_resolve(name);
